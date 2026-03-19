@@ -1,0 +1,140 @@
+# ====================
+# | Model parameters |
+# ====================
+#
+# Continuous equation parameters
+#   tRef            - Reference vertical potential temperature          (deg C)
+#   sRef            - Reference vertical salinity                         (PSU)
+#   viscAh          - Horizontal eddy viscosity coefficient             (m^2/s)
+#   viscAz          - Vertical eddy viscosity coefficient               (m^2/s)
+#   diffKhT         - Horizontal temperature diffusivity                (m^2/s)
+#   diffKzT         - Vertical temperature diffusivity                  (m^2/s)
+#   diffKhS         - Horizontal salt diffusivity                       (m^2/s)
+#   diffKzS         - Vertical salt diffusivity                         (m^2/s)
+#   gravity         - Acceleration due to gravity                       (m/s^2)
+#   rigidLid        - Set to true to use rigid lid
+#   implicitFreeSurface - Set to true to use implicit free surface
+#   eosType         - Flag for linear or polynomial equation of state
+#   momAdvection    - On/Off flag for momentum self transport
+#   momViscosity    - On/Off flag for momentum mixing
+#
+ &PARM01
+ tRef= 30*24.0,
+ sRef= 30*34.65,
+ no_slip_sides=.FALSE.,
+ no_slip_bottom=.FALSE.,
+ bottomdragquadratic=1e-3,
+# viscAz=0,
+ viscAhgrid=1e-1,
+ diffKhT=0.0,
+# diffKzT=1.46e-5,
+ diffKhS=0.0,
+# diffKzS=1.46e-5,
+#-
+ rigidLid=.FALSE.,
+ implicitFreeSurface=.TRUE.,
+ implicsurfpress = .5,
+ implicdiv2dflow = .5,
+ exactconserv = .TRUE.,
+ selectP_ineos_zc=0,
+ eosType='TEOS10',
+ userealfreshwaterflux=.TRUE.,
+ hfacmin=.1,
+ hfacmindz=10.,
+ implicitDiffusion=.TRUE.,
+ implicitViscosity=.TRUE.,
+ staggerTimeStep=.TRUE.,
+ tempAdvScheme =7,
+ saltAdvScheme =7,
+ HeatCapacity_Cp = 3986.E0,
+ gravity         = 9.8156,
+ rhoConst        = 1027.E0,
+ rhoConstFresh   = 999.8,
+ useSingleCpuIO=.TRUE.,
+ readBinaryPrec=32,
+ writeBinaryPrec=32,
+ vectorinvariantmomentum=.TRUE.,
+ useAbsvorticity=.TRUE.,
+# debugLevel = 5,
+ &
+
+# Elliptic solver parameters
+#   cg2dMaxIters       - Maximum number of 2d solver iterations
+#   cg2dTargetResidual - Solver target residual
+#
+ &PARM02
+ cg2dMaxIters=500,
+ cg2dTargetResidual=1.E-7,
+ &
+
+# Time stepping parameters
+#   startTime         - Integration starting time                (s)
+#   endTime           - Integration ending time                  (s)
+#   deltaTMom         - Timestep for momemtum equations          (s)
+#   deltaTtracer      - Tracer timestep                          (s)
+#   deltaTClock       - Timestep used as model "clock"           (s)
+#   abEps             - Adams-Bashforth stabilising factor
+#   pChkPtFreq        - Frequency of permanent check pointing    (s)
+#   chkPtFreq         - Frequency of rolling check pointing      (s)
+#   dumpFreq          - Frequency at which model state is stored (s)
+#   tauThetaClimRelax - Relaxation to climatology time scale     (s)
+#   tauSaltClimRelax  - Relaxation to climatology time scale     (s)
+#
+ &PARM03
+ nIter0 = 0,
+#nTimeSteps = 10,
+# startTime=3600.0,
+  endTime=86745600.,
+#  endTime=864000.,
+ deltaT= 300.0,
+# abEps=0.1,
+ doab_ongtgs=.FALSE.,
+ alph_AB=.5,
+ beta_AB=.281105,
+ forcing_In_AB = .FALSE.,
+ momdissip_in_ab=.FALSE.,
+ pChkptFreq=31536000.,
+ chkptFreq= 2592000.,
+ dumpFreq = 0.,
+ dumpInitandlast=.FALSE.,
+ monitorFreq=1.,
+ &
+
+# Gridding parameters
+#   usingSphericalPolarGrid - On/Off flag for spherical polar coordinates
+#   delX                    - Zonal grid spacing         (degrees)
+#   delY                    - Meridional grid spacing    (degrees)
+#   delZ                    - Vertical grid spacing      (m)
+#   ygOrigin                - Southern boundary latitude (degrees)
+#
+ &PARM04
+ usingSphericalPolarGrid=.TRUE.,
+ dXspacing= 0.25,
+ dYspacing= 0.25,
+ delZ= 50.,    54.3,   58.97,  64.04,  69.55,  75.53,  82.03,  89.08,  96.74,  105.06, 
+       114.10, 123.91, 134.56, 146.14, 158.70, 172.35, 187.17, 203.27, 220.75, 239.74,
+       260.36, 282.75, 307.06, 333.47, 362.15, 393.29, 427.12, 463.85, 503.74, 547.06,
+ ygOrigin=-35.,
+ xgOrigin=-177.,
+ rSphere = 6371.D3,
+ &
+
+# Input datasets
+#   bathyFile       - File containing bathymetry
+#   hydrogThetaFile - File containing initial potential temperature data
+#   hydrogSaltFile  - File containing initial salinity data
+#   zonalWindFile   - File containing zonal wind data
+#   meridWindFile   - File containing meridional wind data
+#   thetaClimFile   - File containing theta climatology used for relaxation
+#   saltClimFile    - File containing salt climatology used for relaxation
+#
+ &PARM05
+ bathyFile       = 'bathy_LR_test.bin',
+ hydrogThetaFile = 'CT_initial_Mercator_LR_test.bin',
+ hydrogSaltFile  = 'SA_initial_Mercator_LR_test.bin',
+# zonalWindFile   = 'U10_LR_test.bin',
+# meridWindFile   = 'V10_LR_test.bin',
+# surfQnetFile    = 'Long_Short_Wave_LR_test.bin',
+# EmPmRFile       = 'PrecipTot_LR_test.bin',
+ the_run_name    = 'louisville_ridge',
+ &

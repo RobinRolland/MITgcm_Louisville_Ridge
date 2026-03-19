@@ -1,0 +1,140 @@
+# *********************
+# External Forcing Data
+# *********************
+#
+ &EXF_NML_01
+ hu = 10.,
+ ht =  2.,
+#exf_albedo        = 0.1503,
+#exf_scal_BulkCdn  = 1.0106,
+ exf_iprec         = 32,
+ exf_iprec_obcs    = 32,
+ exf_yftype        = 'RL',
+ useExfCheckRange  = .FALSE.,
+ useRelativeWind   = .TRUE.,
+ &
+#
+ &EXF_NML_02
+ precipfile        = 'PrecipTot_LR_test.bin',
+ atempfile         = 'Air_Temperature_LR_test.bin',
+ aqhfile           = 'Specific_Humidity_LR_test.bin',
+# apressurefile     = 'press.42x54.3hourly',
+ swdownfile        = 'Short_Wave_LR_test.bin',
+ lwdownfile        = 'Long_Wave_LR_test.bin',
+ uwindfile         = 'U10_LR_test.bin',
+ vwindfile         = 'V10_LR_test.bin',
+#
+ precipstartdate1  = 20230101,
+ precipstartdate2  = 003000,
+ precipperiod      = 3600.0,
+#
+# apressurestartdate1  = 20230101,
+# apressurestartdate2  = 000000,
+# apressureperiod      = 3600.0,
+#
+ atempstartdate1   = 20230101,
+ atempstartdate2   = 000000,
+ atempperiod       = 3600.0,
+#
+ aqhstartdate1     = 20230101,
+ aqhstartdate2     = 000000,
+ aqhperiod         = 3600.0,
+#
+ swdownstartdate1  = 20230101,
+ swdownstartdate2  = 003000,
+ swdownperiod      = 3600.0,
+#
+ lwdownstartdate1  = 20230101,
+ lwdownstartdate2  = 003000,
+ lwdownperiod      = 3600.0,
+#
+ uwindstartdate1   = 20230101,
+ uwindstartdate2   = 000000,
+ uwindperiod       = 3600.0,
+#
+ vwindstartdate1   = 20230101,
+ vwindstartdate2   = 000000,
+ vwindperiod       = 3600.0,
+ &
+#
+ &EXF_NML_03
+#exf_offset_atemp  = 273.15,
+#exf_inscal_swdown = -1.,
+#exf_inscal_lwdown = -1.,
+# precipitation is in kg/m^2, convert to m/s
+# 1/(1000 kg/m^3)
+#exf_inscal_precip = 1.e-03,
+ &
+#
+ &EXF_NML_04
+#
+ precip_lon0    = -178.,
+ precip_lon_inc = .25,
+ precip_lat0    = -36.,
+ precip_lat_inc = 48*.25,
+ precip_nlon    = 41,
+ precip_nlat    = 49,
+#
+ atemp_lon0    = -178.,
+ atemp_lon_inc = .25,
+ atemp_lat0    = -36.,
+ atemp_lat_inc = 48*.25,
+ atemp_nlon    = 41,
+ atemp_nlat    = 49,
+#
+ aqh_lon0    = -178.,
+ aqh_lon_inc = .25,
+ aqh_lat0    = -36.,
+ aqh_lat_inc = 48*.25,
+ aqh_nlon    = 41,
+ aqh_nlat    = 49,
+#
+ swdown_lon0    = -178.,
+ swdown_lon_inc = .25,
+ swdown_lat0    = -36.,
+ swdown_lat_inc = 48*.25,
+ swdown_nlon    = 41,
+ swdown_nlat    = 49,
+#
+ lwdown_lon0    = -178.,
+ lwdown_lon_inc = .25,
+ lwdown_lat0    = -36.,
+ lwdown_lat_inc = 48*.25,
+ lwdown_nlon    = 41,
+ lwdown_nlat    = 49,
+#
+ uwind_lon0    = -178.,
+ uwind_lon_inc = .25,
+ uwind_lat0    = -36.,
+ uwind_lat_inc = 48*.25,
+ uwind_nlon    = 41,
+ uwind_nlat    = 49,
+#
+ vwind_lon0    = -178.,
+ vwind_lon_inc = .25,
+ vwind_lat0    = -36.,
+ vwind_lat_inc = 48*.25,
+ vwind_nlon    = 41,
+ vwind_nlat    = 49,
+#
+ &
+
+ &EXF_NML_OBCS
+  obcsNstartdate1   = 20230101,
+  obcsNstartdate2   = 000000,
+  obcsNperiod       = 86400.0,
+#
+  obcsSstartdate1   = 20230101,
+  obcsSstartdate2   = 000000,
+  obcsSperiod       = 86400.0,
+#
+  obcsWstartdate1   = 20230101,
+  obcsWstartdate2   = 000000,
+  obcsWperiod       = 86400.0,
+#
+  obcsEstartdate1   = 20230101,
+  obcsEstartdate2   = 000000,
+# obcsEperiod       = 86400.0,
+#
+ &
+

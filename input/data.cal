@@ -1,0 +1,10 @@
+#
+# *******************
+# Calendar Parameters
+# *******************
+ &CAL_NML
+ TheCalendar='gregorian',
+ calendardumps=.TRUE.,
+ startDate_1=20230101,
+ startDate_2=003000,
+ &

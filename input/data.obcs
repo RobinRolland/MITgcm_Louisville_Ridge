@@ -1,0 +1,74 @@
+# ***************
+# Open boundaries
+# ***************
+ &OBCS_PARM01
+ OB_Jsouth =   33*1,
+ OB_Jnorth =   33*-1,
+ OB_Iwest  =   41*1,
+ OB_Ieast  =   41*-1,
+ useStevensEast = .TRUE.,
+ useStevensWest = .TRUE.,
+ useStevensNorth = .TRUE.,
+ useStevensSouth = .TRUE.,
+# This flag check and equalise topography across open boundaries:
+ OBCSfixTopo = .TRUE.,
+ useOBCSprescribe=.TRUE.,
+# useSeaiceNeumann=.TRUE.,
+#
+# OBNuFile='Ubar_North_Mercator_LR_test.bin',
+# OBNvFile='Vbar_North_Mercator_LR_test.bin',
+ OBNtFile = 'CT_North_Mercator_LR_test.bin',
+ OBNsFile = 'SA_North_Mercator_LR_test.bin',
+#
+# OBSuFile='Ubar_South_Mercator_LR_test.bin',
+# OBSvFile='Vbar_South_Mercator_LR_test.bin',
+ OBStFile = 'CT_South_Mercator_LR_test.bin',
+ OBSsFile = 'SA_South_Mercator_LR_test.bin',
+#
+# OBWuFile='Ubar_West_Mercator_LR_test.bin',
+# OBWvFile='Vbar_West_Mercator_LR_test.bin',
+ OBWtFile = 'CT_West_Mercator_LR_test.bin',
+ OBWsFile = 'SA_West_Mercator_LR_test.bin',
+#
+# OBEuFile='Ubar_East_Mercator_LR_test.bin',
+# OBEvFile='Vbar_East_Mercator_LR_test.bin',
+ OBEtFile = 'CT_East_Mercator_LR_test.bin',
+ OBEsFile = 'SA_East_Mercator_LR_test.bin',
+#
+ useOBCStides = .TRUE.,
+#- Component/Period (hr):
+#               2N2: 12.9054 K1: 23.9345  K2: 11.9672  M2: 12.4206  M4: 6.2103  
+#               Mf: 327.8599 Mm: 661.31   Mn4: 6.2692  Ms4: 6.1033  N2: 12.6583
+#               O1: 25.8193  P1: 24.0659  Q1: 26.8684  S1: 24       S2: 12
+#OBCS_tidalPeriod= 46459.35,  86164.08,  43082.05,  44714.17,  22357.09,  
+#                  1180295.59, 2380716.94, 22569.04, 21972.02,  45570.05,
+#                  92949.63,  86637.20,  96726.08,  86400.,  43200.,
+#-- only use 4 tidal-components (but vector length is 10 = OBCS_tideCompSize)
+ OBCS_tidalPeriod= 46459.35,  86164.08,  43082.05,  44714.17,  22357.09, 1180295.59, 2380716.94, 22569.04, 21972.02,  45570.05,  92949.63,  86637.20,  96726.08,  86400.,  43200.,
+#
+ OBS_vTidAmFile ='tidalComp.OBSamNvel_LR.bin',
+ OBS_vTidPhFile ='tidalComp.OBSphNvel_LR.bin',
+ OBS_uTidAmFile ='tidalComp.OBSamTvel_LR.bin',
+ OBS_uTidPhFile ='tidalComp.OBSphTvel_LR.bin',
+#
+ OBN_vTidAmFile ='tidalComp.OBNamNvel_LR.bin',
+ OBN_vTidPhFile ='tidalComp.OBNphNvel_LR.bin',
+ OBN_uTidAmFile ='tidalComp.OBNamTvel_LR.bin',
+ OBN_uTidPhFile ='tidalComp.OBNphTvel_LR.bin',
+#
+ OBE_uTidAmFile ='tidalComp.OBEamNvel_LR.bin',
+ OBE_uTidPhFile ='tidalComp.OBEphNvel_LR.bin',
+ OBE_vTidAmFile ='tidalComp.OBEamTvel_LR.bin',
+ OBE_vTidPhFile ='tidalComp.OBEphTvel_LR.bin',
+#
+ OBW_uTidAmFile ='tidalComp.OBWamNvel_LR.bin',
+ OBW_uTidPhFile ='tidalComp.OBWphNvel_LR.bin',
+ OBW_vTidAmFile ='tidalComp.OBWamTvel_LR.bin',
+ OBW_vTidPhFile ='tidalComp.OBWphTvel_LR.bin',
+ &
+
+ &OBCS_PARM04
+ Trelaxstevens = 86400.,
+ Srelaxstevens = 86400.,
+ &
+

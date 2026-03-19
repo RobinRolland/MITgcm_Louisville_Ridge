@@ -1,0 +1,10 @@
+# Packages
+ &PACKAGES
+  useGMRedi = .FALSE.,
+  useGGL90    = .TRUE.,
+  useEXF    = .TRUE.,
+  useCAL    = .TRUE.,
+  useOBCS        = .TRUE.,
+  useDIAGNOSTICS = .TRUE.,
+  useMNC = .TRUE.,
+ &
