@@ -134,7 +134,7 @@
 #
   obcsEstartdate1   = 20230101,
   obcsEstartdate2   = 000000,
-# obcsEperiod       = 86400.0,
+  obcsEperiod       = 86400.0,
 #
  &
 

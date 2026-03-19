@@ -2,40 +2,40 @@
 # Open boundaries
 # ***************
  &OBCS_PARM01
- OB_Jsouth =   33*1,
- OB_Jnorth =   33*-1,
- OB_Iwest  =   41*1,
- OB_Ieast  =   41*-1,
- useStevensEast = .TRUE.,
- useStevensWest = .TRUE.,
- useStevensNorth = .TRUE.,
- useStevensSouth = .TRUE.,
+ OB_Jsouth =   97*1,
+ OB_Jnorth =   97*-1,
+ OB_Iwest  =   121*1,
+ OB_Ieast  =   121*-1,
+ useStevensEast = .FALSE.,
+ useStevensWest = .FALSE.,
+ useStevensNorth = .FALSE.,
+ useStevensSouth = .FALSE.,
 # This flag check and equalise topography across open boundaries:
  OBCSfixTopo = .TRUE.,
  useOBCSprescribe=.TRUE.,
 # useSeaiceNeumann=.TRUE.,
 #
-# OBNuFile='Ubar_North_Mercator_LR_test.bin',
-# OBNvFile='Vbar_North_Mercator_LR_test.bin',
+ OBNuFile='Ubar_North_Mercator_LR_test.bin',
+ OBNvFile='Vbar_North_Mercator_LR_test.bin',
  OBNtFile = 'CT_North_Mercator_LR_test.bin',
  OBNsFile = 'SA_North_Mercator_LR_test.bin',
 #
-# OBSuFile='Ubar_South_Mercator_LR_test.bin',
-# OBSvFile='Vbar_South_Mercator_LR_test.bin',
+ OBSuFile='Ubar_South_Mercator_LR_test.bin',
+ OBSvFile='Vbar_South_Mercator_LR_test.bin',
  OBStFile = 'CT_South_Mercator_LR_test.bin',
  OBSsFile = 'SA_South_Mercator_LR_test.bin',
 #
-# OBWuFile='Ubar_West_Mercator_LR_test.bin',
-# OBWvFile='Vbar_West_Mercator_LR_test.bin',
+ OBWuFile='Ubar_West_Mercator_LR_test.bin',
+ OBWvFile='Vbar_West_Mercator_LR_test.bin',
  OBWtFile = 'CT_West_Mercator_LR_test.bin',
  OBWsFile = 'SA_West_Mercator_LR_test.bin',
 #
-# OBEuFile='Ubar_East_Mercator_LR_test.bin',
-# OBEvFile='Vbar_East_Mercator_LR_test.bin',
+ OBEuFile='Ubar_East_Mercator_LR_test.bin',
+ OBEvFile='Vbar_East_Mercator_LR_test.bin',
  OBEtFile = 'CT_East_Mercator_LR_test.bin',
  OBEsFile = 'SA_East_Mercator_LR_test.bin',
 #
- useOBCStides = .TRUE.,
+ useOBCStides = .FALSE.,
 #- Component/Period (hr):
 #               2N2: 12.9054 K1: 23.9345  K2: 11.9672  M2: 12.4206  M4: 6.2103  
 #               Mf: 327.8599 Mm: 661.31   Mn4: 6.2692  Ms4: 6.1033  N2: 12.6583

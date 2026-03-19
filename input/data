@@ -19,8 +19,8 @@
 #   momViscosity    - On/Off flag for momentum mixing
 #
  &PARM01
- tRef= 30*24.0,
- sRef= 30*34.65,
+ tRef= 50*24.0,
+ sRef= 50*34.65,
  no_slip_sides=.FALSE.,
  no_slip_bottom=.FALSE.,
  bottomdragquadratic=1e-3,
@@ -86,7 +86,7 @@
 # startTime=3600.0,
   endTime=86745600.,
 #  endTime=864000.,
- deltaT= 300.0,
+ deltaT= 120.0,
 # abEps=0.1,
  doab_ongtgs=.FALSE.,
  alph_AB=.5,
@@ -109,11 +109,12 @@
 #
  &PARM04
  usingSphericalPolarGrid=.TRUE.,
- dXspacing= 0.25,
- dYspacing= 0.25,
- delZ= 50.,    54.3,   58.97,  64.04,  69.55,  75.53,  82.03,  89.08,  96.74,  105.06, 
-       114.10, 123.91, 134.56, 146.14, 158.70, 172.35, 187.17, 203.27, 220.75, 239.74,
-       260.36, 282.75, 307.06, 333.47, 362.15, 393.29, 427.12, 463.85, 503.74, 547.06,
+ dXspacing= 0.08333333,
+ dYspacing= 0.08333333,
+ delZ= 5., 5.5125, 6.0775, 6.7005, 7.3873, 8.1445, 8.9793, 9.8997, 10.9144, 12.0331, 13.2665, 14.6263, 16.1255, 17.7784,
+       19.6006, 21.6097, 23.8247, 26.2667, 28.9591, 31.9274, 35.1999, 38.8079, 42.7858, 47.1713, 52.0063, 57.3370, 63.2140,
+       69.6935, 76.8371, 84.7129, 93.3959, 102.9690, 113.5233, 125.1595, 137.9883, 152.1321, 167.725, 184.9176, 203.8716, 224.7684,
+       247.8072, 273.2074, 301.2112, 332.0854, 366.1241, 403.6518, 445.0261, 490.6413, 540.9321, 596.3776,
  ygOrigin=-35.,
  xgOrigin=-177.,
  rSphere = 6371.D3,
@@ -136,5 +137,5 @@
 # meridWindFile   = 'V10_LR_test.bin',
 # surfQnetFile    = 'Long_Short_Wave_LR_test.bin',
 # EmPmRFile       = 'PrecipTot_LR_test.bin',
- the_run_name    = 'louisville_ridge',
+ the_run_name    = 'louisville_ridge_1_12',
  &
